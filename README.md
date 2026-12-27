@@ -36,10 +36,12 @@ git clone https://github.com/OldLigant/dsh-auto-rename.git
 
 ## 兼容性
 
-`peerDependencies` 声明 DSH 运行时范围 `>=0.2.0-rc.1 <0.4.0-0`。预发布版本计入匹配，因此 `0.2.0-rc.1` 及其后的 `0.2.x`、`0.3.x`（含 `0.3.0-rc.1`）无需再改声明即可加载；`0.1.7-rc.2` 及更早版本已不在支持范围内。这代表接口层面的兼容性检查，**不代表已在每个版本完成端到端实测**；范围之外的主版本需要重新验证后再放宽。
+`peerDependencies` 声明 DSH 运行时范围 `>=0.2.0-rc.1 <0.5.0-0`。预发布版本计入匹配，因此 `0.2.0-rc.1` 及其后的 `0.2.x`、`0.3.x`、`0.4.x`（含 `0.3.0-rc.1`、`0.4.0-rc.1`）无需再改声明即可加载；`0.1.7-rc.2` 及更早版本已不在支持范围内。这代表接口层面的兼容性检查，**不代表已在每个版本完成端到端实测**；范围之外的主版本需要重新验证后再放宽。
 
 `0.2.1-alpha.1` 已复核所用接口：Host 侧 `connection.fetch.register`、`sessionController.resolveAgent`、`sessionTitle.get/refresh/rename`，浏览器侧槽位 `sidebar.workspaces.session.menu.item`（含 `useMenuOpenState`）、`shell.overlay` 与 `locale.register/bind` 均未变更。
 
 `0.3.0-rc.1` 已复核所用接口：Host 侧 `connection.fetch.register`（路由仍为 `path/methods/requestBody/fetch`）、`sessionController.resolveAgent`、`sessionTitle.get/refresh/rename`，浏览器侧槽位 `sidebar.workspaces.session.menu.item`（含 `useMenuOpenState`）、`shell.overlay`、`locale.register/bind` 与 `locale/change` 事件均未变更；客户端模块仍经 `window.__ModuleLoader__.load({ id, factory })` 注册，`dsh.client.inject` 引用的 `@deepseek-ai/dsh-client-ui-workspace` 仍在。`0.3.0` 移除的 `@deepseek-ai/dsh-client-ui-rewind` 不在本插件依赖范围内。
+
+`0.4.0-rc.1` 已复核所用接口：上述 Host 与浏览器侧接口均未变更，`sessionTitle.get/refresh/rename` 的返回结构、`source.kind`（`fallback` / `provider` / `user`）与 `eventSeq` 仍可直接使用；内置 Session 菜单改由 `ctx.contextMenus` 注册，但 `sidebar.workspaces.session.menu.item` 仍保留为外部组件入口，并继续传入 `sessionId`、`displayTitle` 与 `useMenuOpenState`。客户端模块注册契约与 `dsh.client` 字段（`platform` / `inject` / `immediately`）未变。
 
 插件由 Host 端的受认证请求接口 `/api/local.auto-rename.refresh` 和浏览器端的会话菜单项、页面浮层提示组成，不需要额外运行时依赖。
